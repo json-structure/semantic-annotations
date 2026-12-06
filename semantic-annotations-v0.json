@@ -478,14 +478,34 @@
         ]
       },
       "Concept": {
-        "$extends": "#/definitions/annotations/ReferencedDefinition",
         "type": "object",
         "description": "One external term identity. The kind enumeration is open.",
         "properties": {
+          "reference": {
+            "type": "string",
+            "description": "Identifier text interpreted according to kind."
+          },
           "kind": {
             "type": "string",
             "description": "Sort of term identified. Values defined by the specification are 'rdfs-class', 'rdf-property', 'owl-class', 'owl-object-property', 'owl-datatype-property', 'skos-concept', and 'dcterms-property'. The enumeration is open."
           }
+        },
+        "required": ["reference", "kind"],
+        "if": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "enum": ["rdfs-class", "rdf-property", "owl-class", "owl-object-property", "owl-datatype-property", "skos-concept", "dcterms-property"]
+            }
+          },
+          "required": ["kind"],
+          "additionalProperties": true
+        },
+        "then": {
+          "type": "object",
+          "properties": { "reference": { "type": "uri" } },
+          "additionalProperties": true
         },
         "additionalProperties": false
       },

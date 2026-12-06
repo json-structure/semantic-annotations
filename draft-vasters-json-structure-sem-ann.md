@@ -6,7 +6,7 @@ category: std
 docname: draft-vasters-json-structure-sem-ann-latest
 submissiontype: IETF
 number:
-date:
+date: 2026-12-06
 consensus: true
 v: 3
 area: Web and Internet Transport
@@ -690,18 +690,21 @@ properties are permitted.
 
 The array is unordered and no entry is primary. Every entry holds
 simultaneously: the annotated node corresponds to all of the terms listed, and a
-reader does not select among them. Two entries MUST NOT carry the same
-`reference`.
+reader does not select among them. Two entries MUST NOT identify the same term
+under the same `kind` and its identifier model.
 
 ### The `reference` Property {#concepts-reference}
 
-`reference` MUST be an absolute URI {{RFC3986}} that identifies one term. The
-URI is the identifier that the vocabulary assigns to the term. This document
-defines no prefix mechanism, no compact form, and no resolution protocol.
+`reference` identifies one term using the string syntax defined for its `kind`.
+For every kind defined here it MUST be an absolute URI {{RFC3986}} assigned
+by the vocabulary. Another kind MAY define another identifier syntax.
+A processor recognizing that kind MUST validate its syntax; an unrecognized
+kind and its reference MUST be preserved and the semantic check is indeterminate.
+This document defines no generic prefix expansion or resolution protocol.
 
 ### The `kind` Property {#concepts-kind}
 
-`kind` classifies which definition model the URI identifies. It is an open
+`kind` classifies the identifier model and its interpretation. It is an open
 enumeration. The following values are defined:
 
 | Value | Referenced definition |
@@ -4843,8 +4846,9 @@ indeterminate check as valid, MUST NOT reject a schema solely because a check
 was indeterminate, and MUST NOT act on an annotation as though an indeterminate
 check had held.
 
-A rule whose subject lies within the schema is always evaluable, and a check of
-such a rule is never indeterminate. A rule whose subject is an external
+A rule whose subject lies within the schema and whose identifier model is
+recognized is always evaluable. An unknown identifier model does not waive
+checks of the declared value shape. A rule whose subject is an external
 definition is indeterminate for as long as that definition is unresolved.
 
 Which definitions a processor holds is a deployment matter, so two conforming
@@ -4874,8 +4878,8 @@ Every annotation that is present:
 * MUST be compatible with the Core type of the annotated schema; and
 * MUST satisfy the applicable rules of JSON Structure Units {{JSTRUCT-UNITS}}.
 
-Validation MUST reject malformed annotations and invalid identifiers or values
-within annotations, and those checks are never indeterminate. External
+Validation MUST reject malformed annotations and identifiers or values invalid
+under a recognized model. Shape checks are never indeterminate. External
 resolution, domain-of-validity, mapping-review, and transformation checks are
 indeterminate while the definition they depend on is unresolved, and
 {{check-outcomes}} states how a processor reports them.
