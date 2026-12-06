@@ -486,7 +486,9 @@
           },
           "descriptions": {
             "type": "map",
-            "values": { "type": "string" },
+            "values": {
+              "type": "string"
+            },
             "description": "Default or language-tagged text; requires JSONStructureAlternateNames."
           },
           "reference": {
@@ -498,21 +500,38 @@
             "description": "Sort of term identified. Values defined by the specification are 'rdfs-class', 'rdf-property', 'owl-class', 'owl-object-property', 'owl-datatype-property', 'skos-concept', and 'dcterms-property'. The enumeration is open."
           }
         },
-        "required": ["reference", "kind"],
+        "required": [
+          "reference",
+          "kind"
+        ],
         "if": {
           "type": "object",
           "properties": {
             "kind": {
               "type": "string",
-              "enum": ["rdfs-class", "rdf-property", "owl-class", "owl-object-property", "owl-datatype-property", "skos-concept", "dcterms-property"]
+              "enum": [
+                "rdfs-class",
+                "rdf-property",
+                "owl-class",
+                "owl-object-property",
+                "owl-datatype-property",
+                "skos-concept",
+                "dcterms-property"
+              ]
             }
           },
-          "required": ["kind"],
+          "required": [
+            "kind"
+          ],
           "additionalProperties": true
         },
         "then": {
           "type": "object",
-          "properties": { "reference": { "type": "uri" } },
+          "properties": {
+            "reference": {
+              "type": "uri"
+            }
+          },
           "additionalProperties": true
         },
         "additionalProperties": false
@@ -525,6 +544,18 @@
           "kind": {
             "type": "string",
             "description": "Sort of observable definition identified. The enumeration is open."
+          },
+          "description": {
+            "type": "string"
+          },
+          "concepts": {
+            "type": "array",
+            "items": {
+              "type": {
+                "$ref": "#/definitions/annotations/Concept"
+              }
+            },
+            "minItems": 1
           }
         },
         "additionalProperties": false
@@ -604,6 +635,18 @@
             "type": "int32",
             "description": "Position from the end of the ordered set. Present if and only if function is 'nthHighest' or 'nthLowest'.",
             "minimum": 2
+          },
+          "description": {
+            "type": "string"
+          },
+          "concepts": {
+            "type": "array",
+            "items": {
+              "type": {
+                "$ref": "#/definitions/annotations/Concept"
+              }
+            },
+            "minItems": 1
           }
         },
         "required": [
@@ -663,6 +706,18 @@
               "$ref": "#/definitions/annotations/SupportPeriodAnchor"
             },
             "description": "Whether the anchoring position opens or closes the period."
+          },
+          "description": {
+            "type": "string"
+          },
+          "concepts": {
+            "type": "array",
+            "items": {
+              "type": {
+                "$ref": "#/definitions/annotations/Concept"
+              }
+            },
+            "minItems": 1
           }
         },
         "required": [
@@ -690,6 +745,18 @@
           "period": {
             "type": "any",
             "description": "Positive interval in the applicable temporal reference system. A Core duration for datetime, date, or time."
+          },
+          "description": {
+            "type": "string"
+          },
+          "concepts": {
+            "type": "array",
+            "items": {
+              "type": {
+                "$ref": "#/definitions/annotations/Concept"
+              }
+            },
+            "minItems": 1
           }
         },
         "required": [
@@ -708,6 +775,18 @@
               "irregular",
               "onChange"
             ]
+          },
+          "description": {
+            "type": "string"
+          },
+          "concepts": {
+            "type": "array",
+            "items": {
+              "type": {
+                "$ref": "#/definitions/annotations/Concept"
+              }
+            },
+            "minItems": 1
           }
         },
         "required": [
@@ -744,6 +823,18 @@
               "$ref": "#/definitions/annotations/SortOrder"
             },
             "description": "Direction of the encoded ordering relative to time. Defaults to 'forward'."
+          },
+          "description": {
+            "type": "string"
+          },
+          "concepts": {
+            "type": "array",
+            "items": {
+              "type": {
+                "$ref": "#/definitions/annotations/Concept"
+              }
+            },
+            "minItems": 1
           }
         },
         "additionalProperties": false
@@ -765,6 +856,18 @@
             "minItems": 1,
             "uniqueItems": true,
             "description": "Non-empty ordered array of distinct member names, one per coordinate axis, in axis order."
+          },
+          "description": {
+            "type": "string"
+          },
+          "concepts": {
+            "type": "array",
+            "items": {
+              "type": {
+                "$ref": "#/definitions/annotations/Concept"
+              }
+            },
+            "minItems": 1
           }
         },
         "required": [
@@ -795,6 +898,18 @@
               "$ref": "#/definitions/annotations/Variance"
             },
             "description": "How the components respond to a change of frame. Defaults to 'contravariant'."
+          },
+          "description": {
+            "type": "string"
+          },
+          "concepts": {
+            "type": "array",
+            "items": {
+              "type": {
+                "$ref": "#/definitions/annotations/Concept"
+              }
+            },
+            "minItems": 1
           }
         },
         "required": [
@@ -834,6 +949,18 @@
               "$ref": "#/definitions/annotations/Variance"
             },
             "description": "How the index in this position responds to a change of frame. Defaults to 'contravariant'."
+          },
+          "description": {
+            "type": "string"
+          },
+          "concepts": {
+            "type": "array",
+            "items": {
+              "type": {
+                "$ref": "#/definitions/annotations/Concept"
+              }
+            },
+            "minItems": 1
           }
         },
         "additionalProperties": false
@@ -854,6 +981,18 @@
           "property": {
             "type": "string",
             "description": "Name of the member carrying this component."
+          },
+          "description": {
+            "type": "string"
+          },
+          "concepts": {
+            "type": "array",
+            "items": {
+              "type": {
+                "$ref": "#/definitions/annotations/Concept"
+              }
+            },
+            "minItems": 1
           }
         },
         "required": [
@@ -903,6 +1042,18 @@
               "none"
             ],
             "description": "How positions named by no component are determined. Permitted only where frames has exactly two entries naming the same frame."
+          },
+          "description": {
+            "type": "string"
+          },
+          "concepts": {
+            "type": "array",
+            "items": {
+              "type": {
+                "$ref": "#/definitions/annotations/Concept"
+              }
+            },
+            "minItems": 1
           }
         },
         "required": [
@@ -1009,6 +1160,18 @@
             "maxItems": 3,
             "uniqueItems": true,
             "description": "Names of the three members carrying the origin offset, resolved on the axes of the to frame in that frame's axis order. Prohibited when encoding is 'homogeneousMatrix'."
+          },
+          "description": {
+            "type": "string"
+          },
+          "concepts": {
+            "type": "array",
+            "items": {
+              "type": {
+                "$ref": "#/definitions/annotations/Concept"
+              }
+            },
+            "minItems": 1
           }
         },
         "required": [
@@ -1096,6 +1259,18 @@
           "observer": {
             "type": "string",
             "description": "Standard colorimetric observer the values are relative to. Values defined by the specification are 'cie-1931-2' and 'cie-1964-10'. The enumeration is open."
+          },
+          "description": {
+            "type": "string"
+          },
+          "concepts": {
+            "type": "array",
+            "items": {
+              "type": {
+                "$ref": "#/definitions/annotations/Concept"
+              }
+            },
+            "minItems": 1
           }
         },
         "required": [
@@ -1142,6 +1317,18 @@
               "$ref": "#/definitions/annotations/AudioEncoding"
             },
             "description": "How the stored numbers stand to amplitude. Defaults to 'linear'."
+          },
+          "description": {
+            "type": "string"
+          },
+          "concepts": {
+            "type": "array",
+            "items": {
+              "type": {
+                "$ref": "#/definitions/annotations/Concept"
+              }
+            },
+            "minItems": 1
           }
         },
         "required": [
@@ -1188,6 +1375,18 @@
           "calibration": {
             "type": "string",
             "description": "What physical quantity each band value is. Values defined by the specification are 'digitalNumber', 'radiance', and 'reflectance'. The enumeration is open."
+          },
+          "description": {
+            "type": "string"
+          },
+          "concepts": {
+            "type": "array",
+            "items": {
+              "type": {
+                "$ref": "#/definitions/annotations/Concept"
+              }
+            },
+            "minItems": 1
           }
         },
         "required": [
@@ -1213,6 +1412,18 @@
           "kind": {
             "type": "string",
             "description": "Sort of register the identified list belongs to. Values defined by the specification are 'wmo-codes', 'iso', 'unlocode', 'icao', 'iata', 'iana', 'icd', 'snomed-ct', 'loinc', 'atc', 'unspsc', and 'type'. The enumeration is open."
+          },
+          "description": {
+            "type": "string"
+          },
+          "concepts": {
+            "type": "array",
+            "items": {
+              "type": {
+                "$ref": "#/definitions/annotations/Concept"
+              }
+            },
+            "minItems": 1
           }
         },
         "additionalProperties": false
@@ -1234,6 +1445,18 @@
               "$ref": "#/definitions/annotations/LevelReference"
             },
             "description": "What the level is relative to."
+          },
+          "description": {
+            "type": "string"
+          },
+          "concepts": {
+            "type": "array",
+            "items": {
+              "type": {
+                "$ref": "#/definitions/annotations/Concept"
+              }
+            },
+            "minItems": 1
           }
         },
         "minProperties": 1,
@@ -1263,6 +1486,18 @@
           "direction": {
             "type": "string",
             "description": "Name of the member that carries the direction of measurement."
+          },
+          "description": {
+            "type": "string"
+          },
+          "concepts": {
+            "type": "array",
+            "items": {
+              "type": {
+                "$ref": "#/definitions/annotations/Concept"
+              }
+            },
+            "minItems": 1
           }
         },
         "required": [
@@ -1274,4 +1509,3 @@
     }
   }
 }
-

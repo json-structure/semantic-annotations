@@ -562,6 +562,16 @@ Every annotation is OPTIONAL, and a schema can use any subset, including none.
 Conformance constrains only annotations that are present; it never requires
 another annotation or an annotated property to exist.
 
+An object-shaped annotation value or object entry MAY have `description`
+text and `concepts` as defined in {{concepts}}. Closed member lists below
+include these optional members implicitly, except that concept entries permit
+only the descriptions in {{concept-descriptions}}, not nested `concepts`.
+They document or identify that annotation entry, not the annotated data member.
+
+For repeated entries, such as tensor frames or components, the metadata attaches
+to that occurrence. A frame description does not create a new frame identity;
+entry concepts do not change the frame's reference or the component's binding.
+
 Several keywords bind members of the annotated type by name. Such a name is the
 name of the property as declared in the schema, and it is resolved against the
 effective definition of the annotated type, which includes members contributed
