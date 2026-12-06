@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-structure.org/meta/extended/v0/#",
   "$id": "https://json-structure.org/meta/semantic-annotations/v0/#",
-  "$import": "https://json-structure.org/meta/extended/v0/#",
+  "$import": "https://json-structure.org/meta/core/v0/#",
   "$uses": [
     "JSONStructureUnits",
     "JSONStructureImport",
@@ -42,8 +42,7 @@
             "minItems": 1,
             "description": "Non-empty array of external term identities that the annotated node denotes."
           }
-        },
-        "additionalProperties": false
+        }
       },
       "ObservationPropertyAddIn": {
         "name": "ObservationAddIn",
@@ -118,8 +117,7 @@
             },
             "description": "Frequency weighting, time weighting, and level reference the annotated scalar measurement carries."
           }
-        },
-        "additionalProperties": false
+        }
       },
       "ObservationArrayAddIn": {
         "name": "ObservationAddIn",
@@ -168,8 +166,7 @@
               "$ref": "#/definitions/annotations/MeasurementConditioning"
             }
           }
-        },
-        "additionalProperties": false
+        }
       },
       "ObservationSetAddIn": {
         "name": "ObservationAddIn",
@@ -218,8 +215,7 @@
               "$ref": "#/definitions/annotations/MeasurementConditioning"
             }
           }
-        },
-        "additionalProperties": false
+        }
       },
       "ObservationMapAddIn": {
         "name": "ObservationAddIn",
@@ -268,8 +264,7 @@
               "$ref": "#/definitions/annotations/MeasurementConditioning"
             }
           }
-        },
-        "additionalProperties": false
+        }
       },
       "ObservationChoiceAddIn": {
         "name": "ObservationAddIn",
@@ -318,8 +313,7 @@
               "$ref": "#/definitions/annotations/MeasurementConditioning"
             }
           }
-        },
-        "additionalProperties": false
+        }
       },
       "ObservationRecordObjectAddIn": {
         "name": "ObservationRecordAddIn",
@@ -388,8 +382,7 @@
             },
             "description": "Spectral band sets onto which multiband components are resolved, binding existing members as ordered bands."
           }
-        },
-        "additionalProperties": false
+        }
       },
       "ObservationRecordTupleAddIn": {
         "name": "ObservationRecordAddIn",
@@ -448,8 +441,7 @@
               "$ref": "#/definitions/annotations/SpectralBands"
             }
           }
-        },
-        "additionalProperties": false
+        }
       }
     },
     "annotations": {

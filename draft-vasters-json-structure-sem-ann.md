@@ -751,7 +751,9 @@ namespace URIs for the vocabularies named above.
 ### Type Compatibility {#concept-type-compatibility}
 
 A `kind` denotes either a class or a property, and the two attach to different
-schema nodes:
+schema nodes. The following class/property restrictions apply to concepts on
+schema nodes, not to the annotation-entry attachment point in
+{{annotation-model}}:
 
 * `rdfs-class` and `owl-class` denote a class, and the annotation MUST occur on
   a type definition.
