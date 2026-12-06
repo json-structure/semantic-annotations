@@ -524,6 +524,18 @@
               "type": "uri"
             }
           },
+          "allOf": [
+            {
+              "type": "object",
+              "properties": {
+                "reference": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:"
+                }
+              },
+              "additionalProperties": true
+            }
+          ],
           "additionalProperties": true
         },
         "additionalProperties": false
