@@ -23,6 +23,7 @@ author:
 normative:
   RFC3339:
   RFC3986:
+  RFC5646:
   JSTRUCT-CORE: I-D.vasters-json-structure-core
   JSTRUCT-UNITS: I-D.vasters-json-structure-units
   JSTRUCT-VALIDATION: I-D.vasters-json-structure-validation
