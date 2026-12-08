@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-06T04:45:11.923393+00:00",
+  "timestamp": "2026-12-08T08:57:05.957454+00:00",
   "repo": "json-structure/semantic-annotations",
   "labels": [
     {
@@ -80,7 +80,7 @@
       ],
       "body": "## Problem\r\n\r\nThe `concepts.reference` member currently requires an absolute URI. This prevents bindings to definition models whose canonical identifiers use another string syntax.\r\n\r\nOPC UA is one example. An ExpandedNodeId with a namespace URI is canonically written as:\r\n\r\n```text\r\nnsu=http://opcfoundation.org/UA/;i=46\r\n```\r\n\r\nWrapping that value in an invented URI scheme would replace the authoritative identifier with a private encoding. Requiring an absolute URI therefore either excludes the model or encourages non-standard identifiers.\r\n\r\n## Proposal\r\n\r\nMake `reference` a string whose lexical space and interpretation depend on `kind`.\r\n\r\n- For the kinds defined by this specification (`rdfs-class`, `rdf-property`, `owl-class`, `owl-object-property`, `owl-datatype-property`, `skos-concept`, and `dcterms-property`), retain the absolute-URI requirement.\r\n- A specification defining another `kind` may define a different string syntax and its validation rules.\r\n- A processor that recognizes a `kind` validates `reference` according to that kind.\r\n- A processor that does not recognize the `kind` preserves both values and reports resolution or compatibility checks as indeterminate. It must not reject the annotation solely because `reference` is not an absolute URI.\r\n- `kind` classifies the identifier model and determines its lexical rules; equality remains equality under that model rather than generic string or URI equivalence.\r\n\r\nExample:\r\n\r\n```json\r\n{\r\n  \"concepts\": [\r\n    {\r\n      \"reference\": \"nsu=http://opcfoundation.org/UA/;i=46\",\r\n      \"kind\": \"opcua-reference-type-nsu\"\r\n    }\r\n  ]\r\n}\r\n```\r\n\r\nHere, `opcua-reference-type-nsu` states both the identified OPC UA node class and the ExpandedNodeId syntax used by `reference`.\r\n\r\n## Meta-schema impact\r\n\r\nThe meta-schema should accept a string for `reference`. Rules coupling a recognized `kind` to its permitted `reference` syntax can remain semantic conformance checks when the meta-schema cannot express them directly.\r\n\r\n## Acceptance criteria\r\n\r\n- The specification no longer imposes an unconditional absolute-URI constraint on every `concepts.reference`.\r\n- Every built-in `concepts.kind` still requires an absolute URI.\r\n- Extension kinds can normatively define another reference string syntax.\r\n- Processing and conformance sections define behavior for recognized and unrecognized kinds.\r\n- The meta-schema accepts non-URI reference strings without weakening validation for built-in kinds.",
       "createdAt": "2026-08-31T17:34:37Z",
-      "updatedAt": "2026-08-31T17:34:37Z",
+      "updatedAt": "2026-12-06T09:00:03Z",
       "closedAt": null,
       "comments": []
     },
@@ -103,5 +103,84 @@
       "comments": []
     }
   ],
-  "pulls": []
+  "pulls": [
+    {
+      "number": 4,
+      "id": "PR_kwDOTuiJJc8AAAABUi3x1A",
+      "title": "Interpret concept references under their declared kinds",
+      "url": "https://github.com/json-structure/semantic-annotations/pull/4",
+      "state": "OPEN",
+      "author": "clemensv",
+      "authorAssociation": "CONTRIBUTOR",
+      "assignees": [],
+      "labels": [],
+      "body": "Keep identifier text kind-dependent and explicitly require an absolute URI for built-in kinds, even though Core uri permits relative references.\n\nCloses #2.\n\nValidation: whitespace checks, strict JSON parsing.\n\nDepends on https://github.com/json-structure/conditional-composition/pull/6.",
+      "createdAt": "2026-12-06T09:00:01Z",
+      "updatedAt": "2026-12-06T09:35:15Z",
+      "baseRepository": "json-structure/semantic-annotations",
+      "baseRefName": "main",
+      "baseRefOid": "60b438efe4614a085f8c87f23a3d891353725063",
+      "headRepository": "json-structure/semantic-annotations",
+      "headRefName": "issue-2-kind-references",
+      "headRefOid": "6f95fd2641756079b4bdfa2b0b0cd1357ad0bc86",
+      "closedAt": null,
+      "mergedAt": null,
+      "mergedBy": null,
+      "mergeCommit": null,
+      "comments": [],
+      "reviews": []
+    },
+    {
+      "number": 5,
+      "id": "PR_kwDOTuiJJc8AAAABUi4ylg",
+      "title": "Add descriptions to Concept entries",
+      "url": "https://github.com/json-structure/semantic-annotations/pull/5",
+      "state": "OPEN",
+      "author": "clemensv",
+      "authorAssociation": "CONTRIBUTOR",
+      "assignees": [],
+      "labels": [],
+      "body": "Describe Concept entries individually, require Alternate Names for localized descriptions, and include the language-tag reference needed by the draft build.\n\nCloses #3.\n\nValidation: whitespace checks, recent draft date, Kramdown RFCXML generation, and XML well-formedness.\n\nDepends on https://github.com/json-structure/semantic-annotations/pull/4 and https://github.com/json-structure/alternate-names/pull/10.",
+      "createdAt": "2026-12-06T09:01:55Z",
+      "updatedAt": "2026-12-06T10:18:04Z",
+      "baseRepository": "json-structure/semantic-annotations",
+      "baseRefName": "issue-2-kind-references",
+      "baseRefOid": "6f95fd2641756079b4bdfa2b0b0cd1357ad0bc86",
+      "headRepository": "json-structure/semantic-annotations",
+      "headRefName": "issue-3-concept-descriptions",
+      "headRefOid": "9eae19e3a7fdc7673e33074903bd265135c8928a",
+      "closedAt": null,
+      "mergedAt": null,
+      "mergedBy": null,
+      "mergeCommit": null,
+      "comments": [],
+      "reviews": []
+    },
+    {
+      "number": 6,
+      "id": "PR_kwDOTuiJJc8AAAABUi5Rzg",
+      "title": "Document individual semantic annotation entries",
+      "url": "https://github.com/json-structure/semantic-annotations/pull/6",
+      "state": "OPEN",
+      "author": "clemensv",
+      "authorAssociation": "CONTRIBUTOR",
+      "assignees": [],
+      "labels": [],
+      "body": "Allow entry-local descriptions and concepts, preserve closed entries, and distinguish entry concepts from schema-node attachment rules. Assemble source definitions against Core and omit prohibited abstract closure to prevent shadowed Extended offers.\n\nCloses #1.\n\nValidation: whitespace checks, recent draft date, Kramdown RFCXML generation, and XML well-formedness, strict JSON parsing.\n\nDepends on https://github.com/json-structure/semantic-annotations/pull/5 and https://github.com/json-structure/core/pull/46.",
+      "createdAt": "2026-12-06T09:02:52Z",
+      "updatedAt": "2026-12-06T10:19:04Z",
+      "baseRepository": "json-structure/semantic-annotations",
+      "baseRefName": "issue-3-concept-descriptions",
+      "baseRefOid": "9eae19e3a7fdc7673e33074903bd265135c8928a",
+      "headRepository": "json-structure/semantic-annotations",
+      "headRefName": "issue-1-entry-metadata",
+      "headRefOid": "8c5f464e32d45caa8b1c3b914e909ab92e6ae630",
+      "closedAt": null,
+      "mergedAt": null,
+      "mergedBy": null,
+      "mergeCommit": null,
+      "comments": [],
+      "reviews": []
+    }
+  ]
 }
