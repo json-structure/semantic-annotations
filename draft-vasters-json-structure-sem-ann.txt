@@ -4,8 +4,8 @@
 
 Network Working Group                                         C. Vasters
 Internet-Draft                                     Microsoft Corporation
-Intended status: Standards Track                           6 August 2026
-Expires: 7 February 2027
+Intended status: Standards Track                         9 December 2026
+Expires: 12 June 2027
 
 
        JSON Structure: Semantic and Reference-System Annotations
@@ -57,7 +57,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 7 February 2027.
+   This Internet-Draft will expire on 12 June 2027.
 
 Copyright Notice
 
@@ -1590,11 +1590,11 @@ Table of Contents
    reanalysis or an assimilated field, is modeled, because the model
    supplies the state and the observations only constrain it.
 
-   Where the choice among calculated, estimated, and modeled is
-   genuinely unclear, the schema SHOULD state the method in description.
-   An author MUST NOT resolve such a case by choosing measured, and a
-   processor MUST NOT infer a formula, a model, an uncertainty, or a
-   procedure from any of these values.
+   Where the choice among calculated, estimated, and modeled is unclear,
+   the schema SHOULD state the method in description.  An author MUST
+   NOT resolve such a case by choosing measured, and a processor MUST
+   NOT infer a formula, a model, an uncertainty, or a procedure from any
+   of these values.
 
    Example:
 
