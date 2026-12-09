@@ -6,7 +6,7 @@ category: std
 docname: draft-vasters-json-structure-sem-ann-latest
 submissiontype: IETF
 number:
-date: 2026-12-06
+date: 2026-12-09
 consensus: true
 v: 3
 area: Web and Internet Transport
@@ -23,6 +23,7 @@ author:
 normative:
   RFC3339:
   RFC3986:
+  RFC5646:
   JSTRUCT-CORE: I-D.vasters-json-structure-core
   JSTRUCT-UNITS: I-D.vasters-json-structure-units
   JSTRUCT-VALIDATION: I-D.vasters-json-structure-validation
@@ -562,6 +563,16 @@ Every annotation is OPTIONAL, and a schema can use any subset, including none.
 Conformance constrains only annotations that are present; it never requires
 another annotation or an annotated property to exist.
 
+An object-shaped annotation value or object entry MAY have `description`
+text and `concepts` as defined in {{concepts}}. Closed member lists below
+include these optional members implicitly, except that concept entries permit
+only the descriptions in {{concept-descriptions}}, not nested `concepts`.
+They document or identify that annotation entry, not the annotated data member.
+
+For repeated entries, such as tensor frames or components, the metadata attaches
+to that occurrence. A frame description does not create a new frame identity;
+entry concepts do not change the frame's reference or the component's binding.
+
 Several keywords bind members of the annotated type by name. Such a name is the
 name of the property as declared in the schema, and it is resolved against the
 effective definition of the annotated type, which includes members contributed
@@ -685,8 +696,9 @@ a SKOS concept {{SKOS}}. The `skos-concept` kind names one such term type and
 places no constraint on the others.
 
 When present, `concepts` MUST be a non-empty array of objects. Each object MUST
-have a REQUIRED `reference` string and a REQUIRED `kind` string. No other
-properties are permitted.
+have a REQUIRED `reference` string and a REQUIRED `kind` string. It MAY have
+`description` and `descriptions` as specified below. No other properties are
+permitted.
 
 The array is unordered and no entry is primary. Every entry holds
 simultaneously: the annotated node corresponds to all of the terms listed, and a
@@ -701,6 +713,25 @@ by the vocabulary. Another kind MAY define another identifier syntax.
 A processor recognizing that kind MUST validate its syntax; an unrecognized
 kind and its reference MUST be preserved and the semantic check is indeterminate.
 This document defines no generic prefix expansion or resolution protocol.
+
+### Descriptions {#concept-descriptions}
+
+`description` is OPTIONAL descriptive text for that entry. `descriptions`
+is an OPTIONAL map using the Alternate Names description form
+{{JSTRUCT-ALTNAMES}}. The key `default` supplies default text. Localized
+descriptions use keys prefixed with `lang:`, such as `lang:en`; the suffix
+MUST be a language tag conforming to {{RFC5646}}. Use of `descriptions`
+requires enabling `JSONStructureAlternateNames`.
+These members document the term; they neither change its identity nor entail
+a semantic assertion.
+
+~~~json
+{
+  "reference": "https://example.org/terms/AirTemperature",
+  "kind": "skos-concept",
+  "description": "Air temperature at the observation location."
+}
+~~~
 
 ### The `kind` Property {#concepts-kind}
 
@@ -723,7 +754,9 @@ namespace URIs for the vocabularies named above.
 ### Type Compatibility {#concept-type-compatibility}
 
 A `kind` denotes either a class or a property, and the two attach to different
-schema nodes:
+schema nodes. The following class/property restrictions apply to concepts on
+schema nodes, not to the annotation-entry attachment point in
+{{annotation-model}}:
 
 * `rdfs-class` and `owl-class` denote a class, and the annotation MUST occur on
   a type definition.
@@ -2482,6 +2515,7 @@ processor can order two positions without implementing the definition.
   "https://json-structure.org/meta/semantic-annotations/v0/#",
   "$id": "https://schemas.example.org/racing-speed-observation",
   "name": "RacingSpeedObservation",
+  "$uses": ["JSONStructureSemanticAnnotations"],
   "type": "object",
   "identity": ["observation_id"],
   "observedProperty": {
@@ -5126,7 +5160,9 @@ unit, which covers epoch counts for which no named definition exists. A count
 of milliseconds from the Unix origin is identified by:
 
 ~~~
-http://www.opengis.net/def/crs/OGC/0/Temporal
+========== NOTE: '\' line wrapping per RFC 8792 ===========
+
+http://www.opengis.net/def/crs/OGC/0/Temporal\
   ?epoch=%221970-01-01T00:00:00Z%22&uom=%22ms%22
 ~~~
 
@@ -5248,7 +5284,21 @@ unresolved `reference` is indeterminate rather than incorrect. Under `kind`
 `type` the list is a meta-type in the schema and `reference` is the type
 reference `{ "$ref": <JSON Pointer> }`, not a URI.
 
-# Change Log
+# Changes from draft-vasters-json-structure-sem-ann-00
+{:numbered="false"}
+
+- Specified Concept reference syntax by `kind`. Built-in kinds require
+  absolute URIs; unrecognized kinds and their references are preserved,
+  with indeterminate semantic results but unchanged shape checks.
+- Added optional `description` and localized `descriptions` to Concept
+  entries, with localized descriptions requiring Alternate Names.
+- Added descriptive metadata and concept links to object-shaped annotation
+  values and individual entries, without changing their semantic identity.
+- Tightened the wording on ambiguous observation methods.
+- Enabled the feature in the racing example and marked the wrapped temporal
+  reference URI.
+
+# Initial Revision
 {:numbered="false"}
 
 - Initial version.
