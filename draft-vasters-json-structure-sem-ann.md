@@ -5285,6 +5285,10 @@ reference `{ "$ref": <JSON Pointer> }`, not a URI.
 - Specified Concept reference syntax by `kind`. Built-in kinds require
   absolute URIs; unrecognized kinds and their references are preserved,
   with indeterminate semantic results but unchanged shape checks.
+- Added optional `description` and localized `descriptions` to Concept
+  entries, with localized descriptions requiring Alternate Names.
+- Added descriptive metadata and concept links to object-shaped annotation
+  values and individual entries, without changing their semantic identity.
 - Tightened the wording on ambiguous observation methods.
 
 # Initial Revision
