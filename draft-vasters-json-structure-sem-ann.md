@@ -718,8 +718,10 @@ This document defines no generic prefix expansion or resolution protocol.
 
 `description` is OPTIONAL descriptive text for that entry. `descriptions`
 is an OPTIONAL map using the Alternate Names description form
-{{JSTRUCT-ALTNAMES}}: `default` supplies default text and other keys are
-language tags {{RFC5646}}. Its use MUST enable `JSONStructureAlternateNames`.
+{{JSTRUCT-ALTNAMES}}. The key `default` supplies default text. Localized
+descriptions use keys prefixed with `lang:`, such as `lang:en`; the suffix
+MUST be a language tag conforming to {{RFC5646}}. Use of `descriptions`
+requires enabling `JSONStructureAlternateNames`.
 These members document the term; they neither change its identity nor entail
 a semantic assertion.
 
