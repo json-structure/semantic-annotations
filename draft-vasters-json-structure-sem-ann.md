@@ -6,7 +6,7 @@ category: std
 docname: draft-vasters-json-structure-sem-ann-latest
 submissiontype: IETF
 number:
-date: 2026-12-06
+date: 2026-12-09
 consensus: true
 v: 3
 area: Web and Internet Transport
@@ -5248,7 +5248,15 @@ unresolved `reference` is indeterminate rather than incorrect. Under `kind`
 `type` the list is a meta-type in the schema and `reference` is the type
 reference `{ "$ref": <JSON Pointer> }`, not a URI.
 
-# Change Log
+# Changes from draft-vasters-json-structure-sem-ann-00
+{:numbered="false"}
+
+- Specified Concept reference syntax by `kind`. Built-in kinds require
+  absolute URIs; unrecognized kinds and their references are preserved,
+  with indeterminate semantic results but unchanged shape checks.
+- Tightened the wording on ambiguous observation methods.
+
+# Initial Revision
 {:numbered="false"}
 
 - Initial version.
