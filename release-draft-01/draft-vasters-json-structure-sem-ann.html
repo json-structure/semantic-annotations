@@ -1188,16 +1188,19 @@ make a schema invalid.<a href="#section-abstract-2" class="pilcrow">¶</a></p>
                     <p id="section-toc.1-1.4.2.1.2.1.1"><a href="#section-4.1.1" class="auto internal xref">4.1.1</a>.  <a href="#name-the-reference-property" class="internal xref">The <code>reference</code> Property</a></p>
 </li>
                   <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.4.2.1.2.2">
-                    <p id="section-toc.1-1.4.2.1.2.2.1"><a href="#section-4.1.2" class="auto internal xref">4.1.2</a>.  <a href="#name-the-kind-property" class="internal xref">The <code>kind</code> Property</a></p>
+                    <p id="section-toc.1-1.4.2.1.2.2.1"><a href="#section-4.1.2" class="auto internal xref">4.1.2</a>.  <a href="#name-descriptions" class="internal xref">Descriptions</a></p>
 </li>
                   <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.4.2.1.2.3">
-                    <p id="section-toc.1-1.4.2.1.2.3.1"><a href="#section-4.1.3" class="auto internal xref">4.1.3</a>.  <a href="#name-type-compatibility" class="internal xref">Type Compatibility</a></p>
+                    <p id="section-toc.1-1.4.2.1.2.3.1"><a href="#section-4.1.3" class="auto internal xref">4.1.3</a>.  <a href="#name-the-kind-property" class="internal xref">The <code>kind</code> Property</a></p>
 </li>
                   <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.4.2.1.2.4">
-                    <p id="section-toc.1-1.4.2.1.2.4.1"><a href="#section-4.1.4" class="auto internal xref">4.1.4</a>.  <a href="#name-relationship-to-the-annotat" class="internal xref">Relationship to the Annotation Model</a></p>
+                    <p id="section-toc.1-1.4.2.1.2.4.1"><a href="#section-4.1.4" class="auto internal xref">4.1.4</a>.  <a href="#name-type-compatibility" class="internal xref">Type Compatibility</a></p>
 </li>
                   <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.4.2.1.2.5">
-                    <p id="section-toc.1-1.4.2.1.2.5.1"><a href="#section-4.1.5" class="auto internal xref">4.1.5</a>.  <a href="#name-relationship-to-observedpro" class="internal xref">Relationship to <code>observedProperty</code></a></p>
+                    <p id="section-toc.1-1.4.2.1.2.5.1"><a href="#section-4.1.5" class="auto internal xref">4.1.5</a>.  <a href="#name-relationship-to-the-annotat" class="internal xref">Relationship to the Annotation Model</a></p>
+</li>
+                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.4.2.1.2.6">
+                    <p id="section-toc.1-1.4.2.1.2.6.1"><a href="#section-4.1.6" class="auto internal xref">4.1.6</a>.  <a href="#name-relationship-to-observedpro" class="internal xref">Relationship to <code>observedProperty</code></a></p>
 </li>
                 </ul>
 </li>
@@ -1803,7 +1806,15 @@ item, map value, or choice member schema, subject to their sections.
 Every annotation is <span class="bcp14">OPTIONAL</span>, and a schema can use any subset, including none.
 Conformance constrains only annotations that are present; it never requires
 another annotation or an annotated property to exist.<a href="#section-3-4" class="pilcrow">¶</a></p>
-<p id="section-3-5">Several keywords bind members of the annotated type by name. Such a name is the
+<p id="section-3-5">An object-shaped annotation value or object entry <span class="bcp14">MAY</span> have <code>description</code>
+text and <code>concepts</code> as defined in <a href="#concepts" class="auto internal xref">Section 4.1</a>. Closed member lists below
+include these optional members implicitly, except that concept entries permit
+only the descriptions in <a href="#concept-descriptions" class="auto internal xref">Section 4.1.2</a>, not nested <code>concepts</code>.
+They document or identify that annotation entry, not the annotated data member.<a href="#section-3-5" class="pilcrow">¶</a></p>
+<p id="section-3-6">For repeated entries, such as tensor frames or components, the metadata attaches
+to that occurrence. A frame description does not create a new frame identity;
+entry concepts do not change the frame's reference or the component's binding.<a href="#section-3-6" class="pilcrow">¶</a></p>
+<p id="section-3-7">Several keywords bind members of the annotated type by name. Such a name is the
 name of the property as declared in the schema, and it is resolved against the
 effective definition of the annotated type, which includes members contributed
 by <code>$extends</code> and members of an imported or shadowing definition
@@ -1814,12 +1825,12 @@ JSON Structure Alternate Names <span>[<a href="#JSTRUCT-ALTNAMES" class="cite xr
 appears in an instance document and does not change the identity the annotation
 binds; a processor <span class="bcp14">MUST NOT</span> resolve a member name stated in an annotation
 against such a name, and <span class="bcp14">MUST NOT</span> treat the presence of one as altering the
-mapping.<a href="#section-3-5" class="pilcrow">¶</a></p>
-<p id="section-3-6">Every <code>reference</code> value that is a URI <span class="bcp14">SHOULD</span> be resolvable, and dereferencing it
+mapping.<a href="#section-3-7" class="pilcrow">¶</a></p>
+<p id="section-3-8">Every <code>reference</code> value that is a URI <span class="bcp14">SHOULD</span> be resolvable, and dereferencing it
 <span class="bcp14">SHOULD</span> yield a definition of the identified term or system. A processor is not
 required to dereference a <code>reference</code>, and an unresolved <code>reference</code> is
-indeterminate rather than incorrect.<a href="#section-3-6" class="pilcrow">¶</a></p>
-<p id="section-3-7">A <code>reference</code> identifies whatever its URI identifies, revision included, and
+indeterminate rather than incorrect.<a href="#section-3-8" class="pilcrow">¶</a></p>
+<p id="section-3-9">A <code>reference</code> identifies whatever its URI identifies, revision included, and
 this document defines no version, epoch, or as-of member to stand beside it. A
 body that revises definitions and means them to stay citable puts the revision
 in the identifier, which is what the naming policy behind the identifiers used
@@ -1827,57 +1838,57 @@ throughout this document provides for: a definition is named
 <code>/def/{objectType}/{authority}/{version}/{code}</code> <span>[<a href="#OGC-NAMES" class="cite xref">OGC-NAMES</a>]</span>, so the <code>0</code> in
 <code>http://www.opengis.net/def/crs/EPSG/0/4326</code> occupies a version position that a
 schema needing one edition rather than another fills in. A schema pins an
-edition by writing the identifier the publisher supplies for it.<a href="#section-3-7" class="pilcrow">¶</a></p>
-<p id="section-3-8">A separate member would state in a second place what the URI already carries,
+edition by writing the identifier the publisher supplies for it.<a href="#section-3-9" class="pilcrow">¶</a></p>
+<p id="section-3-10">A separate member would state in a second place what the URI already carries,
 and no processor could reconcile the two without resolving the reference, which
 none is required to do. Where a publisher revises without giving each revision
 an identifier, a schema <span class="bcp14">SHOULD</span> record that fact in <code>description</code>, which informs
-a reader without inviting a processor to act on it.<a href="#section-3-8" class="pilcrow">¶</a></p>
-<p id="section-3-9">The enumerations of this document are of two sorts, and one rule divides them.
+a reader without inviting a processor to act on it.<a href="#section-3-10" class="pilcrow">¶</a></p>
+<p id="section-3-11">The enumerations of this document are of two sorts, and one rule divides them.
 An enumeration is closed where its values select a behavior that this document
 itself defines, so that a value outside it would establish nothing for any
 processor. An enumeration is open where its values name a model, register, or
 definition that another body maintains, because this document cannot enumerate
 what others publish and a value it has not heard of may still be one that a
-reader knows.<a href="#section-3-9" class="pilcrow">¶</a></p>
-<p id="section-3-10">Closed are <code>semanticRole</code>, <code>derivation</code>, <code>statistic</code> in both of its forms,
+reader knows.<a href="#section-3-11" class="pilcrow">¶</a></p>
+<p id="section-3-12">Closed are <code>semanticRole</code>, <code>derivation</code>, <code>statistic</code> in both of its forms,
 <code>phenomenonTimeRelation</code>, <code>referenceRole</code>, <code>sortOrder</code>, the <code>kind</code> of <code>cadence</code>,
 the <code>anchor</code> of <code>supportPeriod</code>,
 the <code>variance</code> of <code>vectorReferenceFrames</code> and <code>tensorReferenceFrames</code>, the
 <code>symmetry</code> of <code>tensorReferenceFrames</code>, the <code>encoding</code> and <code>rotationSequence</code> of
 <code>frameTransforms</code>, and the <code>alphaMode</code> and <code>transfer</code> of <code>colorSpaces</code>. A value
-outside a closed enumeration is invalid.<a href="#section-3-10" class="pilcrow">¶</a></p>
-<p id="section-3-11">Open are the <code>kind</code> of every reference-style keyword, the <code>weighting</code> and
+outside a closed enumeration is invalid.<a href="#section-3-12" class="pilcrow">¶</a></p>
+<p id="section-3-13">Open are the <code>kind</code> of every reference-style keyword, the <code>weighting</code> and
 <code>timeWeighting</code> of <code>measurementConditioning</code>, the <code>levelReference</code> of both
 <code>measurementConditioning</code> and <code>audioChannels</code>, the <code>calibration</code> of
 <code>spectralBands</code>, and the <code>encoding</code> of <code>audioChannels</code>. A value
 outside an open enumeration is valid; a processor <span class="bcp14">MUST</span> preserve it and <span class="bcp14">MUST NOT</span>
-reject a schema for carrying it.<a href="#section-3-11" class="pilcrow">¶</a></p>
-<p id="section-3-12">Closure states where a value's meaning comes from, and is not a claim that a
+reject a schema for carrying it.<a href="#section-3-13" class="pilcrow">¶</a></p>
+<p id="section-3-14">Closure states where a value's meaning comes from, and is not a claim that a
 list is finished. A later version of this document may add values to a closed
 enumeration, and the versioned meta-schema URI a schema names is what tells a
-processor which set is in force (<a href="#extension-meta-schema" class="auto internal xref">Section 14</a>).<a href="#section-3-12" class="pilcrow">¶</a></p>
-<p id="section-3-13">A value defined here is one a processor can act on, and this document states
+processor which set is in force (<a href="#extension-meta-schema" class="auto internal xref">Section 14</a>).<a href="#section-3-14" class="pilcrow">¶</a></p>
+<p id="section-3-15">A value defined here is one a processor can act on, and this document states
 what each establishes. A value
 not defined here establishes nothing, and a processor <span class="bcp14">MUST NOT</span> infer a
 constraint from it. This document defines no registry of further values and no
 mechanism by which a private value acquires meaning for a processor that does
-not already know it.<a href="#section-3-13" class="pilcrow">¶</a></p>
-<p id="section-3-14">Because the open enumerations are open, two authors may choose one token for two
+not already know it.<a href="#section-3-15" class="pilcrow">¶</a></p>
+<p id="section-3-16">Because the open enumerations are open, two authors may choose one token for two
 unrelated things. <code>kind</code> classifies and <code>reference</code> identifies, and that
 division bounds the consequence. A processor <span class="bcp14">MUST NOT</span> treat a <code>kind</code> value as
 establishing the identity of a definition, and <span class="bcp14">MUST NOT</span> conclude from two
 schemas carrying equal <code>kind</code> values that they draw on the same register, model,
 or definition. Where <code>kind</code> agrees and <code>reference</code> does not, the references
 govern. A processor meeting a <code>kind</code> it does not recognize reports the check
-indeterminate (<a href="#check-outcomes" class="auto internal xref">Section 13.1</a>).<a href="#section-3-14" class="pilcrow">¶</a></p>
-<p id="section-3-15">That bounds a collision rather than preventing one. A registry of <code>kind</code> values
+indeterminate (<a href="#check-outcomes" class="auto internal xref">Section 13.1</a>).<a href="#section-3-16" class="pilcrow">¶</a></p>
+<p id="section-3-17">That bounds a collision rather than preventing one. A registry of <code>kind</code> values
 is the remedy; a future revision of this document is expected to establish one,
 and none exists at the time of writing. Until one does, a <code>kind</code> value outside
 those defined here means what it means only to a processor that already knows
 it. A schema <span class="bcp14">SHOULD</span> use a value defined here where one fits, and <span class="bcp14">SHOULD NOT</span> coin
 a broad token such as <code>sensor</code> or <code>registry</code> for a private arrangement, since
-the broadest tokens are the ones most likely to be coined twice.<a href="#section-3-15" class="pilcrow">¶</a></p>
+the broadest tokens are the ones most likely to be coined twice.<a href="#section-3-17" class="pilcrow">¶</a></p>
 <table class="center" id="table-1">
         <caption><a href="#table-1" class="selfRef">Table 1</a></caption>
 <thead>
@@ -2009,8 +2020,8 @@ the broadest tokens are the ones most likely to be coined twice.<a href="#sectio
           </tr>
         </tbody>
       </table>
-<p id="section-3-17">Omission means undeclared unless stated otherwise. It never implies compatible,
-successful, or acceptable data.<a href="#section-3-17" class="pilcrow">¶</a></p>
+<p id="section-3-19">Omission means undeclared unless stated otherwise. It never implies compatible,
+successful, or acceptable data.<a href="#section-3-19" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="vocabulary-annotations">
@@ -2029,8 +2040,9 @@ concept is any term that a vocabulary defines, including a class, a property, or
 a SKOS concept <span>[<a href="#SKOS" class="cite xref">SKOS</a>]</span>. The <code>skos-concept</code> kind names one such term type and
 places no constraint on the others.<a href="#section-4.1-1" class="pilcrow">¶</a></p>
 <p id="section-4.1-2">When present, <code>concepts</code> <span class="bcp14">MUST</span> be a non-empty array of objects. Each object <span class="bcp14">MUST</span>
-have a <span class="bcp14">REQUIRED</span> <code>reference</code> string and a <span class="bcp14">REQUIRED</span> <code>kind</code> string. No other
-properties are permitted.<a href="#section-4.1-2" class="pilcrow">¶</a></p>
+have a <span class="bcp14">REQUIRED</span> <code>reference</code> string and a <span class="bcp14">REQUIRED</span> <code>kind</code> string. It <span class="bcp14">MAY</span> have
+<code>description</code> and <code>descriptions</code> as specified below. No other properties are
+permitted.<a href="#section-4.1-2" class="pilcrow">¶</a></p>
 <p id="section-4.1-3">The array is unordered and no entry is primary. Every entry holds
 simultaneously: the annotated node corresponds to all of the terms listed, and a
 reader does not select among them. Two entries <span class="bcp14">MUST NOT</span> identify the same term
@@ -2048,13 +2060,35 @@ kind and its reference <span class="bcp14">MUST</span> be preserved and the sema
 This document defines no generic prefix expansion or resolution protocol.<a href="#section-4.1.1-1" class="pilcrow">¶</a></p>
 </section>
 </div>
-<div id="concepts-kind">
+<div id="concept-descriptions">
 <section id="section-4.1.2">
-          <h4 id="name-the-kind-property">
-<a href="#section-4.1.2" class="section-number selfRef">4.1.2. </a><a href="#name-the-kind-property" class="section-name selfRef">The <code>kind</code> Property</a>
+          <h4 id="name-descriptions">
+<a href="#section-4.1.2" class="section-number selfRef">4.1.2. </a><a href="#name-descriptions" class="section-name selfRef">Descriptions</a>
           </h4>
-<p id="section-4.1.2-1"><code>kind</code> classifies the identifier model and its interpretation. It is an open
-enumeration. The following values are defined:<a href="#section-4.1.2-1" class="pilcrow">¶</a></p>
+<p id="section-4.1.2-1"><code>description</code> is <span class="bcp14">OPTIONAL</span> descriptive text for that entry. <code>descriptions</code>
+is an <span class="bcp14">OPTIONAL</span> map using the Alternate Names description form
+<span>[<a href="#JSTRUCT-ALTNAMES" class="cite xref">JSTRUCT-ALTNAMES</a>]</span>: <code>default</code> supplies default text and other keys are
+language tags <span>[<a href="#RFC5646" class="cite xref">RFC5646</a>]</span>. Its use <span class="bcp14">MUST</span> enable <code>JSONStructureAlternateNames</code>.
+These members document the term; they neither change its identity nor entail
+a semantic assertion.<a href="#section-4.1.2-1" class="pilcrow">¶</a></p>
+<div class="lang-json sourcecode" id="section-4.1.2-2">
+<pre>
+{
+  "reference": "https://example.org/terms/AirTemperature",
+  "kind": "skos-concept",
+  "description": "Air temperature at the observation location."
+}
+</pre><a href="#section-4.1.2-2" class="pilcrow">¶</a>
+</div>
+</section>
+</div>
+<div id="concepts-kind">
+<section id="section-4.1.3">
+          <h4 id="name-the-kind-property">
+<a href="#section-4.1.3" class="section-number selfRef">4.1.3. </a><a href="#name-the-kind-property" class="section-name selfRef">The <code>kind</code> Property</a>
+          </h4>
+<p id="section-4.1.3-1"><code>kind</code> classifies the identifier model and its interpretation. It is an open
+enumeration. The following values are defined:<a href="#section-4.1.3-1" class="pilcrow">¶</a></p>
 <table class="center" id="table-2">
             <caption><a href="#table-2" class="selfRef">Table 2</a></caption>
 <thead>
@@ -2108,77 +2142,79 @@ enumeration. The following values are defined:<a href="#section-4.1.2-1" class="
               </tr>
             </tbody>
           </table>
-<p id="section-4.1.2-3">Other values <span class="bcp14">MAY</span> identify further definition models. <a href="#vocabulary-uris" class="auto internal xref">Appendix A.1</a> lists
-namespace URIs for the vocabularies named above.<a href="#section-4.1.2-3" class="pilcrow">¶</a></p>
+<p id="section-4.1.3-3">Other values <span class="bcp14">MAY</span> identify further definition models. <a href="#vocabulary-uris" class="auto internal xref">Appendix A.1</a> lists
+namespace URIs for the vocabularies named above.<a href="#section-4.1.3-3" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="concept-type-compatibility">
-<section id="section-4.1.3">
+<section id="section-4.1.4">
           <h4 id="name-type-compatibility">
-<a href="#section-4.1.3" class="section-number selfRef">4.1.3. </a><a href="#name-type-compatibility" class="section-name selfRef">Type Compatibility</a>
+<a href="#section-4.1.4" class="section-number selfRef">4.1.4. </a><a href="#name-type-compatibility" class="section-name selfRef">Type Compatibility</a>
           </h4>
-<p id="section-4.1.3-1">A <code>kind</code> denotes either a class or a property, and the two attach to different
-schema nodes:<a href="#section-4.1.3-1" class="pilcrow">¶</a></p>
+<p id="section-4.1.4-1">A <code>kind</code> denotes either a class or a property, and the two attach to different
+schema nodes. The following class/property restrictions apply to concepts on
+schema nodes, not to the annotation-entry attachment point in
+<a href="#annotation-model" class="auto internal xref">Section 3</a>:<a href="#section-4.1.4-1" class="pilcrow">¶</a></p>
 <ul class="normal">
-<li class="normal" id="section-4.1.3-2.1">
-              <p id="section-4.1.3-2.1.1"><code>rdfs-class</code> and <code>owl-class</code> denote a class, and the annotation <span class="bcp14">MUST</span> occur on
-a type definition.<a href="#section-4.1.3-2.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="section-4.1.4-2.1">
+              <p id="section-4.1.4-2.1.1"><code>rdfs-class</code> and <code>owl-class</code> denote a class, and the annotation <span class="bcp14">MUST</span> occur on
+a type definition.<a href="#section-4.1.4-2.1.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-4.1.3-2.2">
-              <p id="section-4.1.3-2.2.1"><code>rdf-property</code>, <code>owl-object-property</code>, <code>owl-datatype-property</code>, and
+            <li class="normal" id="section-4.1.4-2.2">
+              <p id="section-4.1.4-2.2.1"><code>rdf-property</code>, <code>owl-object-property</code>, <code>owl-datatype-property</code>, and
 <code>dcterms-property</code> denote a property, and the annotation <span class="bcp14">MUST</span> occur on a
-property, collection item, map value, or choice member schema.<a href="#section-4.1.3-2.2.1" class="pilcrow">¶</a></p>
+property, collection item, map value, or choice member schema.<a href="#section-4.1.4-2.2.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-4.1.3-2.3">
-              <p id="section-4.1.3-2.3.1"><code>skos-concept</code> denotes neither, and the annotation <span class="bcp14">MAY</span> occur on either.<a href="#section-4.1.3-2.3.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-4.1.4-2.3">
+              <p id="section-4.1.4-2.3.1"><code>skos-concept</code> denotes neither, and the annotation <span class="bcp14">MAY</span> occur on either.<a href="#section-4.1.4-2.3.1" class="pilcrow">¶</a></p>
 </li>
           </ul>
-<p id="section-4.1.3-3">All entries of one <code>concepts</code> array <span class="bcp14">MUST</span> agree. An array <span class="bcp14">MUST NOT</span> combine an
+<p id="section-4.1.4-3">All entries of one <code>concepts</code> array <span class="bcp14">MUST</span> agree. An array <span class="bcp14">MUST NOT</span> combine an
 entry whose <code>kind</code> denotes a class with an entry whose <code>kind</code> denotes a
 property. A <code>kind</code> outside the values defined above establishes no constraint,
-and a processor <span class="bcp14">MUST NOT</span> infer one.<a href="#section-4.1.3-3" class="pilcrow">¶</a></p>
+and a processor <span class="bcp14">MUST NOT</span> infer one.<a href="#section-4.1.4-3" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="concepts-redundancy">
-<section id="section-4.1.4">
+<section id="section-4.1.5">
           <h4 id="name-relationship-to-the-annotat">
-<a href="#section-4.1.4" class="section-number selfRef">4.1.4. </a><a href="#name-relationship-to-the-annotat" class="section-name selfRef">Relationship to the Annotation Model</a>
+<a href="#section-4.1.5" class="section-number selfRef">4.1.5. </a><a href="#name-relationship-to-the-annotat" class="section-name selfRef">Relationship to the Annotation Model</a>
           </h4>
-<p id="section-4.1.4-1">The keywords defined in this document already state the part a node plays. A
+<p id="section-4.1.5-1">The keywords defined in this document already state the part a node plays. A
 <code>concepts</code> entry that names a term whose meaning is that same part carries no
-information beyond the annotation it accompanies and <span class="bcp14">SHOULD</span> be omitted.<a href="#section-4.1.4-1" class="pilcrow">¶</a></p>
-<p id="section-4.1.4-2">A node that carries <code>observedProperty</code> is an observation record by
+information beyond the annotation it accompanies and <span class="bcp14">SHOULD</span> be omitted.<a href="#section-4.1.5-1" class="pilcrow">¶</a></p>
+<p id="section-4.1.5-2">A node that carries <code>observedProperty</code> is an observation record by
 <a href="#annotation-model" class="auto internal xref">Section 3</a>, and <span class="bcp14">SHOULD NOT</span> also be bound to a general observation
 class. A member that carries <code>semanticRole</code> <span class="bcp14">SHOULD NOT</span> also be bound to a
 vocabulary property whose meaning is that same role, such as a term for the
 result of an observation beside <code>observationValue</code>, or a term for the feature
-that an observation is about beside <code>featureOfInterest</code>.<a href="#section-4.1.4-2" class="pilcrow">¶</a></p>
-<p id="section-4.1.4-3"><code>concepts</code> is for meaning that the annotation model does not carry: the domain
+that an observation is about beside <code>featureOfInterest</code>.<a href="#section-4.1.5-2" class="pilcrow">¶</a></p>
+<p id="section-4.1.5-3"><code>concepts</code> is for meaning that the annotation model does not carry: the domain
 class of a record, the catalogue or taxonomic term that a member names, or a
 correspondence that a consumer needs in order to join the data to another
 vocabulary. A redundant entry is not an error, and a processor <span class="bcp14">MUST NOT</span> reject a
-document for carrying one.<a href="#section-4.1.4-3" class="pilcrow">¶</a></p>
+document for carrying one.<a href="#section-4.1.5-3" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="concepts-and-observed-property">
-<section id="section-4.1.5">
+<section id="section-4.1.6">
           <h4 id="name-relationship-to-observedpro">
-<a href="#section-4.1.5" class="section-number selfRef">4.1.5. </a><a href="#name-relationship-to-observedpro" class="section-name selfRef">Relationship to <code>observedProperty</code></a>
+<a href="#section-4.1.6" class="section-number selfRef">4.1.6. </a><a href="#name-relationship-to-observedpro" class="section-name selfRef">Relationship to <code>observedProperty</code></a>
           </h4>
-<p id="section-4.1.5-1"><code>concepts</code> states which external terms the annotated node corresponds to.
+<p id="section-4.1.6-1"><code>concepts</code> states which external terms the annotated node corresponds to.
 <code>observedProperty</code> states which phenomenon a record quantifies. Where the term
 is an observable-property definition, <code>observedProperty</code> carries it and
 <code>concepts</code> <span class="bcp14">MUST NOT</span> name it. The same URI <span class="bcp14">MUST NOT</span> appear in both keywords on
-one node.<a href="#section-4.1.5-1" class="pilcrow">¶</a></p>
-<p id="section-4.1.5-2">Correspondences between one observable-property definition and terms in other
+one node.<a href="#section-4.1.6-1" class="pilcrow">¶</a></p>
+<p id="section-4.1.6-2">Correspondences between one observable-property definition and terms in other
 vocabularies belong to the definition and are recorded once there, as described
 in <a href="#observable-property-mappings" class="auto internal xref">Section 5.2</a>. They are not repeated as <code>concepts</code> entries
-in every schema that cites the definition.<a href="#section-4.1.5-2" class="pilcrow">¶</a></p>
-<p id="section-4.1.5-3">A binding is a statement about meaning and not about resolution. A missing or
+in every schema that cites the definition.<a href="#section-4.1.6-2" class="pilcrow">¶</a></p>
+<p id="section-4.1.6-3">A binding is a statement about meaning and not about resolution. A missing or
 unresolved term is indeterminate and <span class="bcp14">MUST NOT</span> be repaired from property names,
-descriptions, labels, or samples.<a href="#section-4.1.5-3" class="pilcrow">¶</a></p>
-<p id="section-4.1.5-4">Example:<a href="#section-4.1.5-4" class="pilcrow">¶</a></p>
-<div class="lang-json sourcecode" id="section-4.1.5-5">
+descriptions, labels, or samples.<a href="#section-4.1.6-3" class="pilcrow">¶</a></p>
+<p id="section-4.1.6-4">Example:<a href="#section-4.1.6-4" class="pilcrow">¶</a></p>
+<div class="lang-json sourcecode" id="section-4.1.6-5">
 <pre>
 {
   "name": "TideGaugeReading",
@@ -2226,7 +2262,7 @@ descriptions, labels, or samples.<a href="#section-4.1.5-3" class="pilcrow">¶</
     }
   }
 }
-</pre><a href="#section-4.1.5-5" class="pilcrow">¶</a>
+</pre><a href="#section-4.1.6-5" class="pilcrow">¶</a>
 </div>
 </section>
 </div>
@@ -7626,6 +7662,10 @@ serves the definition.<a href="#section-15.1-2" class="pilcrow">¶</a></p>
         <dd>
 <span class="refAuthor">Berners-Lee, T.</span>, <span class="refAuthor">Fielding, R.</span>, and <span class="refAuthor">L. Masinter</span>, <span class="refTitle">"Uniform Resource Identifier (URI): Generic Syntax"</span>, <span class="seriesInfo">STD 66</span>, <span class="seriesInfo">RFC 3986</span>, <span class="seriesInfo">DOI 10.17487/RFC3986</span>, <time datetime="2005-01" class="refDate">January 2005</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc3986">https://www.rfc-editor.org/rfc/rfc3986</a>&gt;</span>. </dd>
 <dd class="break"></dd>
+<dt id="RFC5646">[RFC5646]</dt>
+        <dd>
+<span class="refAuthor">Phillips, A., Ed.</span> and <span class="refAuthor">M. Davis, Ed.</span>, <span class="refTitle">"Tags for Identifying Languages"</span>, <span class="seriesInfo">BCP 47</span>, <span class="seriesInfo">RFC 5646</span>, <span class="seriesInfo">DOI 10.17487/RFC5646</span>, <time datetime="2009-09" class="refDate">September 2009</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc5646">https://www.rfc-editor.org/rfc/rfc5646</a>&gt;</span>. </dd>
+<dd class="break"></dd>
 <dt id="RFC8174">[RFC8174]</dt>
       <dd>
 <span class="refAuthor">Leiba, B.</span>, <span class="refTitle">"Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words"</span>, <span class="seriesInfo">BCP 14</span>, <span class="seriesInfo">RFC 8174</span>, <span class="seriesInfo">DOI 10.17487/RFC8174</span>, <time datetime="2017-05" class="refDate">May 2017</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc8174">https://www.rfc-editor.org/rfc/rfc8174</a>&gt;</span>. </dd>
@@ -8145,7 +8185,15 @@ absolute URIs; unrecognized kinds and their references are preserved,
 with indeterminate semantic results but unchanged shape checks.<a href="#appendix-B-1.1.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-B-1.2">
-          <p id="appendix-B-1.2.1">Tightened the wording on ambiguous observation methods.<a href="#appendix-B-1.2.1" class="pilcrow">¶</a></p>
+          <p id="appendix-B-1.2.1">Added optional <code>description</code> and localized <code>descriptions</code> to Concept
+entries, with localized descriptions requiring Alternate Names.<a href="#appendix-B-1.2.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-B-1.3">
+          <p id="appendix-B-1.3.1">Added descriptive metadata and concept links to object-shaped annotation
+values and individual entries, without changing their semantic identity.<a href="#appendix-B-1.3.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-B-1.4">
+          <p id="appendix-B-1.4.1">Tightened the wording on ambiguous observation methods.<a href="#appendix-B-1.4.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
 </section>

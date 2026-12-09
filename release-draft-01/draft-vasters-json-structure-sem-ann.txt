@@ -83,10 +83,11 @@ Table of Contents
    4.  Vocabulary Annotations
      4.1.  The concepts Keyword
        4.1.1.  The reference Property
-       4.1.2.  The kind Property
-       4.1.3.  Type Compatibility
-       4.1.4.  Relationship to the Annotation Model
-       4.1.5.  Relationship to observedProperty
+       4.1.2.  Descriptions
+       4.1.3.  The kind Property
+       4.1.4.  Type Compatibility
+       4.1.5.  Relationship to the Annotation Model
+       4.1.6.  Relationship to observedProperty
    5.  Observation Annotations
      5.1.  The observedProperty Keyword
        5.1.1.  The reference Property
@@ -416,6 +417,18 @@ Table of Contents
    are present; it never requires another annotation or an annotated
    property to exist.
 
+   An object-shaped annotation value or object entry MAY have
+   description text and concepts as defined in Section 4.1.  Closed
+   member lists below include these optional members implicitly, except
+   that concept entries permit only the descriptions in Section 4.1.2,
+   not nested concepts.  They document or identify that annotation
+   entry, not the annotated data member.
+
+   For repeated entries, such as tensor frames or components, the
+   metadata attaches to that occurrence.  A frame description does not
+   create a new frame identity; entry concepts do not change the frame's
+   reference or the component's binding.
+
    Several keywords bind members of the annotated type by name.  Such a
    name is the name of the property as declared in the schema, and it is
    resolved against the effective definition of the annotated type,
@@ -600,7 +613,8 @@ Table of Contents
 
    When present, concepts MUST be a non-empty array of objects.  Each
    object MUST have a REQUIRED reference string and a REQUIRED kind
-   string.  No other properties are permitted.
+   string.  It MAY have description and descriptions as specified below.
+   No other properties are permitted.
 
    The array is unordered and no entry is primary.  Every entry holds
    simultaneously: the annotated node corresponds to all of the terms
@@ -618,7 +632,22 @@ Table of Contents
    preserved and the semantic check is indeterminate.  This document
    defines no generic prefix expansion or resolution protocol.
 
-4.1.2.  The kind Property
+4.1.2.  Descriptions
+
+   description is OPTIONAL descriptive text for that entry. descriptions
+   is an OPTIONAL map using the Alternate Names description form
+   [JSTRUCT-ALTNAMES]: default supplies default text and other keys are
+   language tags [RFC5646].  Its use MUST enable
+   JSONStructureAlternateNames.  These members document the term; they
+   neither change its identity nor entail a semantic assertion.
+
+   {
+     "reference": "https://example.org/terms/AirTemperature",
+     "kind": "skos-concept",
+     "description": "Air temperature at the observation location."
+   }
+
+4.1.3.  The kind Property
 
    kind classifies the identifier model and its interpretation.  It is
    an open enumeration.  The following values are defined:
@@ -648,10 +677,12 @@ Table of Contents
    Other values MAY identify further definition models.  Appendix A.1
    lists namespace URIs for the vocabularies named above.
 
-4.1.3.  Type Compatibility
+4.1.4.  Type Compatibility
 
    A kind denotes either a class or a property, and the two attach to
-   different schema nodes:
+   different schema nodes.  The following class/property restrictions
+   apply to concepts on schema nodes, not to the annotation-entry
+   attachment point in Section 3:
 
    *  rdfs-class and owl-class denote a class, and the annotation MUST
       occur on a type definition.
@@ -669,7 +700,7 @@ Table of Contents
    denotes a property.  A kind outside the values defined above
    establishes no constraint, and a processor MUST NOT infer one.
 
-4.1.4.  Relationship to the Annotation Model
+4.1.5.  Relationship to the Annotation Model
 
    The keywords defined in this document already state the part a node
    plays.  A concepts entry that names a term whose meaning is that same
@@ -690,7 +721,7 @@ Table of Contents
    join the data to another vocabulary.  A redundant entry is not an
    error, and a processor MUST NOT reject a document for carrying one.
 
-4.1.5.  Relationship to observedProperty
+4.1.6.  Relationship to observedProperty
 
    concepts states which external terms the annotated node corresponds
    to. observedProperty states which phenomenon a record quantifies.
@@ -5539,6 +5570,10 @@ Table of Contents
               RFC 3986, DOI 10.17487/RFC3986, January 2005,
               <https://www.rfc-editor.org/rfc/rfc3986>.
 
+   [RFC5646]  Phillips, A., Ed. and M. Davis, Ed., "Tags for Identifying
+              Languages", BCP 47, RFC 5646, DOI 10.17487/RFC5646,
+              September 2009, <https://www.rfc-editor.org/rfc/rfc5646>.
+
    [RFC8174]  Leiba, B., "Ambiguity of Uppercase vs Lowercase in RFC
               2119 Key Words", BCP 14, RFC 8174, DOI 10.17487/RFC8174,
               May 2017, <https://www.rfc-editor.org/rfc/rfc8174>.
@@ -6052,6 +6087,13 @@ Changes from draft-vasters-json-structure-sem-ann-00
       require absolute URIs; unrecognized kinds and their references are
       preserved, with indeterminate semantic results but unchanged shape
       checks.
+
+   *  Added optional description and localized descriptions to Concept
+      entries, with localized descriptions requiring Alternate Names.
+
+   *  Added descriptive metadata and concept links to object-shaped
+      annotation values and individual entries, without changing their
+      semantic identity.
 
    *  Tightened the wording on ambiguous observation methods.
 
