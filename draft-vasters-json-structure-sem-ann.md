@@ -23,6 +23,7 @@ author:
 normative:
   RFC3339:
   RFC3986:
+  RFC5646:
   JSTRUCT-CORE: I-D.vasters-json-structure-core
   JSTRUCT-UNITS: I-D.vasters-json-structure-units
   JSTRUCT-VALIDATION: I-D.vasters-json-structure-validation
@@ -685,8 +686,9 @@ a SKOS concept {{SKOS}}. The `skos-concept` kind names one such term type and
 places no constraint on the others.
 
 When present, `concepts` MUST be a non-empty array of objects. Each object MUST
-have a REQUIRED `reference` string and a REQUIRED `kind` string. No other
-properties are permitted.
+have a REQUIRED `reference` string and a REQUIRED `kind` string. It MAY have
+`description` and `descriptions` as specified below. No other properties are
+permitted.
 
 The array is unordered and no entry is primary. Every entry holds
 simultaneously: the annotated node corresponds to all of the terms listed, and a
@@ -701,6 +703,23 @@ by the vocabulary. Another kind MAY define another identifier syntax.
 A processor recognizing that kind MUST validate its syntax; an unrecognized
 kind and its reference MUST be preserved and the semantic check is indeterminate.
 This document defines no generic prefix expansion or resolution protocol.
+
+### Descriptions {#concept-descriptions}
+
+`description` is OPTIONAL descriptive text for that entry. `descriptions`
+is an OPTIONAL map using the Alternate Names description form
+{{JSTRUCT-ALTNAMES}}: `default` supplies default text and other keys are
+language tags {{RFC5646}}. Its use MUST enable `JSONStructureAlternateNames`.
+These members document the term; they neither change its identity nor entail
+a semantic assertion.
+
+~~~json
+{
+  "reference": "https://example.org/terms/AirTemperature",
+  "kind": "skos-concept",
+  "description": "Air temperature at the observation location."
+}
+~~~
 
 ### The `kind` Property {#concepts-kind}
 

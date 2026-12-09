@@ -481,6 +481,14 @@
         "type": "object",
         "description": "One external term identity. The kind enumeration is open.",
         "properties": {
+          "description": {
+            "type": "string"
+          },
+          "descriptions": {
+            "type": "map",
+            "values": { "type": "string" },
+            "description": "Default or language-tagged text; requires JSONStructureAlternateNames."
+          },
           "reference": {
             "type": "string",
             "description": "Identifier text interpreted according to kind."
