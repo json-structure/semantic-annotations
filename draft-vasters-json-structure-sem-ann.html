@@ -1057,7 +1057,7 @@ svg {
 </tr></thead>
 <tfoot><tr>
 <td class="left">Vasters</td>
-<td class="center">Expires 12 June 2027</td>
+<td class="center">Expires 9 June 2027</td>
 <td class="right">[Page]</td>
 </tr></tfoot>
 </table>
@@ -1070,12 +1070,12 @@ svg {
 <dd class="internet-draft">draft-vasters-json-structure-sem-ann-latest</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
-<time datetime="2026-12-09" class="published">9 December 2026</time>
+<time datetime="2026-12-06" class="published">6 December 2026</time>
     </dd>
 <dt class="label-intended-status">Intended Status:</dt>
 <dd class="intended-status">Standards Track</dd>
 <dt class="label-expires">Expires:</dt>
-<dd class="expires"><time datetime="2027-06-12">12 June 2027</time></dd>
+<dd class="expires"><time datetime="2027-06-09">9 June 2027</time></dd>
 <dt class="label-authors">Author:</dt>
 <dd class="authors">
 <div class="author">
@@ -1132,7 +1132,7 @@ make a schema invalid.<a href="#section-abstract-2" class="pilcrow">¶</a></p>
         time. It is inappropriate to use Internet-Drafts as reference
         material or to cite them other than as "work in progress."<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
 <p id="section-boilerplate.1-4">
-        This Internet-Draft will expire on 12 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
+        This Internet-Draft will expire on 9 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="copyright">
@@ -2030,16 +2030,19 @@ have a <span class="bcp14">REQUIRED</span> <code>reference</code> string and a <
 properties are permitted.<a href="#section-4.1-2" class="pilcrow">¶</a></p>
 <p id="section-4.1-3">The array is unordered and no entry is primary. Every entry holds
 simultaneously: the annotated node corresponds to all of the terms listed, and a
-reader does not select among them. Two entries <span class="bcp14">MUST NOT</span> carry the same
-<code>reference</code>.<a href="#section-4.1-3" class="pilcrow">¶</a></p>
+reader does not select among them. Two entries <span class="bcp14">MUST NOT</span> identify the same term
+under the same <code>kind</code> and its identifier model.<a href="#section-4.1-3" class="pilcrow">¶</a></p>
 <div id="concepts-reference">
 <section id="section-4.1.1">
           <h4 id="name-the-reference-property">
 <a href="#section-4.1.1" class="section-number selfRef">4.1.1. </a><a href="#name-the-reference-property" class="section-name selfRef">The <code>reference</code> Property</a>
           </h4>
-<p id="section-4.1.1-1"><code>reference</code> <span class="bcp14">MUST</span> be an absolute URI <span>[<a href="#RFC3986" class="cite xref">RFC3986</a>]</span> that identifies one term. The
-URI is the identifier that the vocabulary assigns to the term. This document
-defines no prefix mechanism, no compact form, and no resolution protocol.<a href="#section-4.1.1-1" class="pilcrow">¶</a></p>
+<p id="section-4.1.1-1"><code>reference</code> identifies one term using the string syntax defined for its <code>kind</code>.
+For every kind defined here it <span class="bcp14">MUST</span> be an absolute URI <span>[<a href="#RFC3986" class="cite xref">RFC3986</a>]</span> assigned
+by the vocabulary. Another kind <span class="bcp14">MAY</span> define another identifier syntax.
+A processor recognizing that kind <span class="bcp14">MUST</span> validate its syntax; an unrecognized
+kind and its reference <span class="bcp14">MUST</span> be preserved and the semantic check is indeterminate.
+This document defines no generic prefix expansion or resolution protocol.<a href="#section-4.1.1-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="concepts-kind">
@@ -2047,7 +2050,7 @@ defines no prefix mechanism, no compact form, and no resolution protocol.<a href
           <h4 id="name-the-kind-property">
 <a href="#section-4.1.2" class="section-number selfRef">4.1.2. </a><a href="#name-the-kind-property" class="section-name selfRef">The <code>kind</code> Property</a>
           </h4>
-<p id="section-4.1.2-1"><code>kind</code> classifies which definition model the URI identifies. It is an open
+<p id="section-4.1.2-1"><code>kind</code> classifies the identifier model and its interpretation. It is an open
 enumeration. The following values are defined:<a href="#section-4.1.2-1" class="pilcrow">¶</a></p>
 <table class="center" id="table-2">
             <caption><a href="#table-2" class="selfRef">Table 2</a></caption>
@@ -7295,8 +7298,9 @@ definition it depends on was not resolved.<a href="#section-13.1-1" class="pilcr
 indeterminate check as valid, <span class="bcp14">MUST NOT</span> reject a schema solely because a check
 was indeterminate, and <span class="bcp14">MUST NOT</span> act on an annotation as though an indeterminate
 check had held.<a href="#section-13.1-2" class="pilcrow">¶</a></p>
-<p id="section-13.1-3">A rule whose subject lies within the schema is always evaluable, and a check of
-such a rule is never indeterminate. A rule whose subject is an external
+<p id="section-13.1-3">A rule whose subject lies within the schema and whose identifier model is
+recognized is always evaluable. An unknown identifier model does not waive
+checks of the declared value shape. A rule whose subject is an external
 definition is indeterminate for as long as that definition is unresolved.<a href="#section-13.1-3" class="pilcrow">¶</a></p>
 <p id="section-13.1-4">Which definitions a processor holds is a deployment matter, so two conforming
 processors <span class="bcp14">MAY</span> reach different outcomes for one schema. They <span class="bcp14">MUST</span> differ only in
@@ -7337,8 +7341,8 @@ or <code>referenceRole</code> value;<a href="#section-13.2-3.2.1" class="pilcrow
             <p id="section-13.2-3.5.1"><span class="bcp14">MUST</span> satisfy the applicable rules of JSON Structure Units <span>[<a href="#JSTRUCT-UNITS" class="cite xref">JSTRUCT-UNITS</a>]</span>.<a href="#section-13.2-3.5.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
-<p id="section-13.2-4">Validation <span class="bcp14">MUST</span> reject malformed annotations and invalid identifiers or values
-within annotations, and those checks are never indeterminate. External
+<p id="section-13.2-4">Validation <span class="bcp14">MUST</span> reject malformed annotations and identifiers or values invalid
+under a recognized model. Shape checks are never indeterminate. External
 resolution, domain-of-validity, mapping-review, and transformation checks are
 indeterminate while the definition they depend on is unresolved, and
 <a href="#check-outcomes" class="auto internal xref">Section 13.1</a> states how a processor reports them.<a href="#section-13.2-4" class="pilcrow">¶</a></p>
