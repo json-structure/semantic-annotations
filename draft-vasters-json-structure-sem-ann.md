@@ -1636,8 +1636,8 @@ produced and that observations then corrected, as in a reanalysis or an
 assimilated field, is `modeled`, because the model supplies the state and the
 observations only constrain it.
 
-Where the choice among `calculated`, `estimated`, and `modeled` is genuinely
-unclear, the schema SHOULD state the method in `description`. An author MUST NOT
+Where the choice among `calculated`, `estimated`, and `modeled` is unclear,
+the schema SHOULD state the method in `description`. An author MUST NOT
 resolve such a case by choosing `measured`, and a processor MUST NOT infer a
 formula, a model, an uncertainty, or a procedure from any of these values.
 
