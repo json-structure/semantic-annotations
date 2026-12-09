@@ -2067,8 +2067,10 @@ This document defines no generic prefix expansion or resolution protocol.<a href
           </h4>
 <p id="section-4.1.2-1"><code>description</code> is <span class="bcp14">OPTIONAL</span> descriptive text for that entry. <code>descriptions</code>
 is an <span class="bcp14">OPTIONAL</span> map using the Alternate Names description form
-<span>[<a href="#JSTRUCT-ALTNAMES" class="cite xref">JSTRUCT-ALTNAMES</a>]</span>: <code>default</code> supplies default text and other keys are
-language tags <span>[<a href="#RFC5646" class="cite xref">RFC5646</a>]</span>. Its use <span class="bcp14">MUST</span> enable <code>JSONStructureAlternateNames</code>.
+<span>[<a href="#JSTRUCT-ALTNAMES" class="cite xref">JSTRUCT-ALTNAMES</a>]</span>. The key <code>default</code> supplies default text. Localized
+descriptions use keys prefixed with <code>lang:</code>, such as <code>lang:en</code>; the suffix
+<span class="bcp14">MUST</span> be a language tag conforming to <span>[<a href="#RFC5646" class="cite xref">RFC5646</a>]</span>. Use of <code>descriptions</code>
+requires enabling <code>JSONStructureAlternateNames</code>.
 These members document the term; they neither change its identity nor entail
 a semantic assertion.<a href="#section-4.1.2-1" class="pilcrow">¶</a></p>
 <div class="lang-json sourcecode" id="section-4.1.2-2">
