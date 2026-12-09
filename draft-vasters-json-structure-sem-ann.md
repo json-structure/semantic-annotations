@@ -2515,6 +2515,7 @@ processor can order two positions without implementing the definition.
   "https://json-structure.org/meta/semantic-annotations/v0/#",
   "$id": "https://schemas.example.org/racing-speed-observation",
   "name": "RacingSpeedObservation",
+  "$uses": ["JSONStructureSemanticAnnotations"],
   "type": "object",
   "identity": ["observation_id"],
   "observedProperty": {
@@ -5159,7 +5160,9 @@ unit, which covers epoch counts for which no named definition exists. A count
 of milliseconds from the Unix origin is identified by:
 
 ~~~
-http://www.opengis.net/def/crs/OGC/0/Temporal
+========== NOTE: '\' line wrapping per RFC 8792 ===========
+
+http://www.opengis.net/def/crs/OGC/0/Temporal\
   ?epoch=%221970-01-01T00:00:00Z%22&uom=%22ms%22
 ~~~
 
@@ -5292,6 +5295,8 @@ reference `{ "$ref": <JSON Pointer> }`, not a URI.
 - Added descriptive metadata and concept links to object-shaped annotation
   values and individual entries, without changing their semantic identity.
 - Tightened the wording on ambiguous observation methods.
+- Enabled the feature in the racing example and marked the wrapped temporal
+  reference URI.
 
 # Initial Revision
 {:numbered="false"}
