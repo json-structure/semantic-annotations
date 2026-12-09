@@ -416,6 +416,18 @@ Table of Contents
    are present; it never requires another annotation or an annotated
    property to exist.
 
+   An object-shaped annotation value or object entry MAY have
+   description text and concepts as defined in Section 4.1.  Closed
+   member lists below include these optional members implicitly, except
+   that concept entries permit only the descriptions in Section 4.1.2,
+   not nested concepts.  They document or identify that annotation
+   entry, not the annotated data member.
+
+   For repeated entries, such as tensor frames or components, the
+   metadata attaches to that occurrence.  A frame description does not
+   create a new frame identity; entry concepts do not change the frame's
+   reference or the component's binding.
+
    Several keywords bind members of the annotated type by name.  Such a
    name is the name of the property as declared in the schema, and it is
    resolved against the effective definition of the annotated type,
@@ -667,7 +679,9 @@ Table of Contents
 4.1.4.  Type Compatibility
 
    A kind denotes either a class or a property, and the two attach to
-   different schema nodes:
+   different schema nodes.  The following class/property restrictions
+   apply to concepts on schema nodes, not to the annotation-entry
+   attachment point in Section 3:
 
    *  rdfs-class and owl-class denote a class, and the annotation MUST
       occur on a type definition.
